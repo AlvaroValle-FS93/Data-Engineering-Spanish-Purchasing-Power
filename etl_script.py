@@ -7,7 +7,8 @@ import logging
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
-# 1. Lo configuras UNA SOLA VEZ al inicio del archivo
+# Configuración del archivo de log
+
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(levelname)s - %(message)s',
@@ -103,6 +104,5 @@ logging.info(f'Añadiendo el consumo al diccionario de datos {datos_generales}')
 datos_generales['consumo'] = consumo
 
 logging.info(f'Adición del consumo eléctrico a los datos generales realizada con éxito: {datos_generales}')
-
 
 
