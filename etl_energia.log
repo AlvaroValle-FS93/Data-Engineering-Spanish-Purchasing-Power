@@ -1,0 +1,110 @@
+2026-12-09 08:02:01,606 - INFO - Extrayendo datos de la API de la red eléctrica para el día 2026-12-04
+2026-12-09 08:02:14,914 - INFO - Extrayendo datos de la API de la red eléctrica para el día 2026-12-04
+2026-12-09 08:11:24,352 - INFO - Extrayendo datos de la API de la red eléctrica para el día 2026-12-04
+2026-12-09 08:11:24,956 - INFO - Extracción de datos terminada
+2026-12-09 08:15:05,691 - INFO - Extrayendo datos de la API de la red eléctrica para el día 2026-12-04
+2026-12-09 08:15:06,322 - INFO - Extracción de datos terminada con éxito, consumo para el día 2026-12-04: 735658.2
+2026-12-09 08:15:48,656 - INFO - Extrayendo datos de la API de la red eléctrica para el día 2026-12-04
+2026-12-09 08:15:48,992 - INFO - Extracción de datos terminada con éxito, consumo para el día 2026-12-04: 735658.2
+2026-12-09 08:16:47,123 - INFO - Creación del archivo de logs terminada con éxito
+2026-12-09 08:16:47,123 - INFO - Extrayendo datos de la API de la red eléctrica para el día 2026-12-04
+2026-12-09 08:16:47,814 - INFO - Extracción de datos terminada con éxito, consumo para el día 2026-12-04: 735658.2
+2026-12-09 08:20:11,491 - INFO - Creación del archivo de logs terminada con éxito
+2026-12-09 08:20:11,492 - INFO - Añadiendo el consumo al diccionario de datos
+2026-12-09 08:20:11,492 - INFO - Extrayendo datos de la API de la red eléctrica para el día 2026-12-04
+2026-12-09 08:20:12,090 - INFO - Extracción de datos terminada con éxito, consumo para el día 2026-12-04: 735658.2
+2026-12-09 08:20:12,091 - INFO - Adición del consumo eléctrico a los datos generales realizada con éxito
+2026-12-09 08:24:06,253 - INFO - Creación del archivo de logs terminada con éxito
+2026-12-09 08:24:06,253 - INFO - Añadiendo la fecha neta al diccionario de datos: {}
+2026-12-09 08:24:06,253 - INFO - Adición de la fecha 2026-12-04 al diccionario de datos {'fecha': '2026-12-04'}
+2026-12-09 08:24:06,253 - INFO - Añadiendo el consumo al diccionario de datos
+2026-12-09 08:24:06,253 - INFO - Extrayendo datos de la API de la red eléctrica para el día 2026-12-04
+2026-12-09 08:24:07,091 - INFO - Extracción de datos terminada con éxito, consumo para el día 2026-12-04: 735658.2
+2026-12-09 08:24:07,091 - INFO - Adición del consumo eléctrico a los datos generales realizada con éxito
+2026-12-09 08:26:01,632 - INFO - Creación del archivo de logs terminada con éxito
+2026-12-09 08:26:01,633 - INFO - Añadiendo la fecha neta al diccionario de datos: {}
+2026-12-09 08:26:01,633 - INFO - Adición de la fecha 2026-12-04 al diccionario de datos {'fecha': '2026-12-04'}
+2026-12-09 08:26:01,633 - INFO - Añadiendo el consumo al diccionario de datos {'fecha': '2026-12-04'}
+2026-12-09 08:26:01,633 - INFO - Extrayendo datos de la API de la red eléctrica para el día 2026-12-04
+2026-12-09 08:26:02,109 - INFO - Extracción de datos terminada con éxito, consumo para el día 2026-12-04: 735658.2
+2026-12-09 08:26:02,109 - INFO - Adición del consumo eléctrico a los datos generales realizada con éxito: {'fecha': '2026-12-04', 'consumo': 735658.2}
+2026-12-09 08:30:30,350 - INFO - Creación del archivo de logs terminada con éxito
+2026-12-09 08:30:30,350 - INFO - Añadiendo la fecha neta al diccionario de datos: {}
+2026-12-09 08:30:30,350 - INFO - Adición de la fecha 2026-12-04 al diccionario de datos {'fecha': '2026-12-04'}
+2026-12-09 08:30:30,350 - INFO - Añadiendo el consumo al diccionario de datos {'fecha': '2026-12-04'}
+2026-12-09 08:30:30,350 - INFO - Extrayendo datos de la API de la red eléctrica para el día 2026-12-04
+2026-12-09 08:30:31,506 - INFO - Extracción de datos terminada con éxito, consumo para el día 2026-12-04: 735658.2
+2026-12-09 08:30:31,506 - INFO - Adición del consumo eléctrico a los datos generales realizada con éxito: {'fecha': '2026-12-04', 'consumo': 735658.2}
+2026-12-09 08:33:52,061 - INFO - Creación del archivo de logs terminada con éxito
+2026-12-09 08:33:52,061 - INFO - Añadiendo la fecha neta al diccionario de datos: {}
+2026-12-09 08:33:52,061 - INFO - Adición de la fecha 2026-12-04 al diccionario de datos {'fecha': '2026-12-04'}
+2026-12-09 08:33:52,061 - INFO - Extrayendo datos de la API de la red eléctrica para el día 2026-12-04
+2026-12-09 08:33:52,545 - INFO - Extracción de datos terminada con éxito, consumo para el día 2026-12-04: 735658.2
+2026-12-09 08:33:52,546 - INFO - Añadiendo el consumo al diccionario de datos {'fecha': '2026-12-04'}
+2026-12-09 08:33:52,546 - INFO - Adición del consumo eléctrico a los datos generales realizada con éxito: {'fecha': '2026-12-04', 'consumo': 735658.2}
+2026-12-09 08:39:03,587 - INFO - Creación del archivo de logs terminada con éxito
+2026-12-09 08:39:03,587 - INFO - Añadiendo la fecha neta al diccionario de datos: {}
+2026-12-09 08:39:03,587 - INFO - Adición de la fecha 2026-12-04 al diccionario de datos {'fecha': '2026-12-04'}
+2026-12-09 08:39:03,587 - INFO - Añadiendo el día al diccionario de datos: {'fecha': '2026-12-04'}
+2026-12-09 08:39:03,587 - INFO - Adición del día realizada con éxito en el diccionario de datos {'fecha': '2026-12-04', 'dia': 'viernes'}
+2026-12-09 08:39:03,587 - INFO - Extrayendo datos de la API de la red eléctrica para el día 2026-12-04
+2026-12-09 08:39:04,471 - INFO - Extracción de datos terminada con éxito, consumo para el día 2026-12-04: 735658.2
+2026-12-09 08:39:04,472 - INFO - Añadiendo el consumo al diccionario de datos {'fecha': '2026-12-04', 'dia': 'viernes'}
+2026-12-09 08:39:04,472 - INFO - Adición del consumo eléctrico a los datos generales realizada con éxito: {'fecha': '2026-12-04', 'dia': 'viernes', 'consumo': 735658.2}
+2026-12-09 08:39:30,172 - INFO - Creación del archivo de logs terminada con éxito
+2026-12-09 08:39:30,173 - INFO - Añadiendo la fecha neta al diccionario de datos: {}
+2026-12-09 08:39:30,173 - INFO - Adición de la fecha 2026-12-05 al diccionario de datos {'fecha': '2026-12-05'}
+2026-12-09 08:39:30,173 - INFO - Añadiendo el día al diccionario de datos: {'fecha': '2026-12-05'}
+2026-12-09 08:39:30,173 - INFO - Adición del día realizada con éxito en el diccionario de datos {'fecha': '2026-12-05', 'dia': 'sabado'}
+2026-12-09 08:39:30,173 - INFO - Extrayendo datos de la API de la red eléctrica para el día 2026-12-05
+2026-12-09 08:39:31,113 - INFO - El formato del JSON de REE ha cambiado (2026-12-05): 'included'
+2026-12-09 08:39:31,114 - INFO - Añadiendo el consumo al diccionario de datos {'fecha': '2026-12-05', 'dia': 'sabado'}
+2026-12-09 08:39:31,114 - INFO - Adición del consumo eléctrico a los datos generales realizada con éxito: {'fecha': '2026-12-05', 'dia': 'sabado', 'consumo': None}
+2026-12-09 08:40:07,352 - INFO - Creación del archivo de logs terminada con éxito
+2026-12-09 08:40:07,352 - INFO - Añadiendo la fecha neta al diccionario de datos: {}
+2026-12-09 08:40:07,352 - INFO - Adición de la fecha 2026-12-04 al diccionario de datos {'fecha': '2026-12-04'}
+2026-12-09 08:40:07,352 - INFO - Añadiendo el día al diccionario de datos: {'fecha': '2026-12-04'}
+2026-12-09 08:40:07,352 - INFO - Adición del día realizada con éxito en el diccionario de datos {'fecha': '2026-12-04', 'dia': 'viernes'}
+2026-12-09 08:40:07,352 - INFO - Extrayendo datos de la API de la red eléctrica para el día 2026-12-04
+2026-12-09 08:40:07,766 - INFO - Extracción de datos terminada con éxito, consumo para el día 2026-12-04: 735658.2
+2026-12-09 08:40:07,767 - INFO - Añadiendo el consumo al diccionario de datos {'fecha': '2026-12-04', 'dia': 'viernes'}
+2026-12-09 08:40:07,767 - INFO - Adición del consumo eléctrico a los datos generales realizada con éxito: {'fecha': '2026-12-04', 'dia': 'viernes', 'consumo': 735658.2}
+2026-12-09 08:43:33,941 - INFO - Creación del archivo de logs terminada con éxito
+2026-12-09 08:43:33,941 - INFO - Calculando la fecha...
+2026-12-09 08:43:33,941 - INFO - Fecha calculada
+2026-12-09 08:43:33,941 - INFO - Añadiendo la fecha neta al diccionario de datos: {}
+2026-12-09 08:43:33,941 - INFO - Adición de la fecha 2026-12-04 al diccionario de datos {'fecha': '2026-12-04'}
+2026-12-09 08:43:33,941 - INFO - Calculando el día a partir de la fecha...
+2026-12-09 08:43:33,941 - INFO - Día calculado a partir de la fecha
+2026-12-09 08:43:33,941 - INFO - Añadiendo el día al diccionario de datos: {'fecha': '2026-12-04'}
+2026-12-09 08:43:33,941 - INFO - Adición del día realizada con éxito en el diccionario de datos {'fecha': '2026-12-04', 'dia': 'viernes'}
+2026-12-09 08:43:33,941 - INFO - Extrayendo datos de la API de la red eléctrica para el día 2026-12-04
+2026-12-09 08:43:35,504 - INFO - Extracción de datos terminada con éxito, consumo para el día 2026-12-04: 735658.2
+2026-12-09 08:43:35,504 - INFO - Añadiendo el consumo al diccionario de datos {'fecha': '2026-12-04', 'dia': 'viernes'}
+2026-12-09 08:43:35,504 - INFO - Adición del consumo eléctrico a los datos generales realizada con éxito: {'fecha': '2026-12-04', 'dia': 'viernes', 'consumo': 735658.2}
+2026-12-09 08:44:53,805 - INFO - Creación del archivo de logs terminada con éxito
+2026-12-09 08:44:53,805 - INFO - Calculando la fecha...
+2026-12-09 08:44:53,805 - INFO - Fecha calculada 2026-12-04
+2026-12-09 08:44:53,805 - INFO - Añadiendo la fecha neta al diccionario de datos: {}
+2026-12-09 08:44:53,805 - INFO - Adición de la fecha 2026-12-04 al diccionario de datos {'fecha': '2026-12-04'}
+2026-12-09 08:44:53,805 - INFO - Calculando el día a partir de la fecha...
+2026-12-09 08:44:53,805 - INFO - Día calculado a partir de la fecha: viernes
+2026-12-09 08:44:53,805 - INFO - Añadiendo el día al diccionario de datos: {'fecha': '2026-12-04'}
+2026-12-09 08:44:53,805 - INFO - Adición del día realizada con éxito en el diccionario de datos {'fecha': '2026-12-04', 'dia': 'viernes'}
+2026-12-09 08:44:53,805 - INFO - Extrayendo datos de la API de la red eléctrica para el día 2026-12-04
+2026-12-09 08:44:54,548 - INFO - Extracción de datos terminada con éxito, consumo para el día 2026-12-04: 735658.2
+2026-12-09 08:44:54,548 - INFO - Añadiendo el consumo al diccionario de datos {'fecha': '2026-12-04', 'dia': 'viernes'}
+2026-12-09 08:44:54,548 - INFO - Adición del consumo eléctrico a los datos generales realizada con éxito: {'fecha': '2026-12-04', 'dia': 'viernes', 'consumo': 735658.2}
+2026-12-09 09:12:40,528 - INFO - Creación del archivo de logs terminada con éxito
+2026-12-09 09:12:40,528 - INFO - Calculando la fecha...
+2026-12-09 09:12:40,528 - INFO - Fecha calculada 2026-12-04
+2026-12-09 09:12:40,528 - INFO - Añadiendo la fecha neta al diccionario de datos: {}
+2026-12-09 09:12:40,528 - INFO - Adición de la fecha 2026-12-04 al diccionario de datos {'fecha': '2026-12-04'}
+2026-12-09 09:12:40,528 - INFO - Calculando el día a partir de la fecha...
+2026-12-09 09:12:40,528 - INFO - Día calculado a partir de la fecha: viernes
+2026-12-09 09:12:40,528 - INFO - Añadiendo el día al diccionario de datos: {'fecha': '2026-12-04'}
+2026-12-09 09:12:40,528 - INFO - Adición del día realizada con éxito en el diccionario de datos {'fecha': '2026-12-04', 'dia': 'viernes'}
+2026-12-09 09:12:40,529 - INFO - Extrayendo datos de la API de la red eléctrica para el día 2026-12-04
+2026-12-09 09:12:41,653 - INFO - Extracción de datos terminada con éxito, consumo para el día 2026-12-04: 735658.2
+2026-12-09 09:12:41,654 - INFO - Añadiendo el consumo al diccionario de datos {'fecha': '2026-12-04', 'dia': 'viernes'}
+2026-12-09 09:12:41,654 - INFO - Adición del consumo eléctrico a los datos generales realizada con éxito: {'fecha': '2026-12-04', 'dia': 'viernes', 'consumo': 735658.2}
