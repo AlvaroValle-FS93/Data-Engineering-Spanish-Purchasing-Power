@@ -18,12 +18,11 @@ logging.basicConfig(
     ]
 )
 
-
 # Función para la extracción de la temperatura y precipitaciones media en España para un día determinado
 
-def extraer_clima_medio_peninsular(fecha_neta):
+def extraer_clima_medio_peninsular(fecha):
 
-  url = f'https://api.open-meteo.com/v1/forecast?latitude=40.4168,41.3851,37.3891,39.4699,43.3623&longitude=-3.7038,2.1734,-5.9845,-0.3763,-8.4115&start_date={fecha_neta}&end_date={fecha_neta}&daily=temperature_2m_mean,precipitation_sum&timezone=Europe/Madrid'
+  url = f'https://api.open-meteo.com/v1/forecast?latitude=40.4168,41.3851,37.3891,39.4699,43.3623&longitude=-3.7038,2.1734,-5.9845,-0.3763,-8.4115&start_date={fecha}&end_date={fecha}&daily=temperature_2m_mean,precipitation_sum&timezone=Europe/Madrid'
 
   try:
   
@@ -45,7 +44,7 @@ def extraer_clima_medio_peninsular(fecha_neta):
 
   except requests.exceptions.RequestException as e:
       
-      error_servidor = f"Error de red o servidor en open-meteo ({fecha_neta}): {e}"
+      error_servidor = f"Error de red o servidor en open-meteo ({fecha}): {e}"
           
       logging.info(error_servidor)
       
@@ -53,17 +52,17 @@ def extraer_clima_medio_peninsular(fecha_neta):
 
   except (KeyError, IndexError) as e:
   
-      error_datos = f"El formato del JSON de open meteo ha cambiado ({fecha_neta}): {e}"
+      error_datos = f"El formato del JSON de open meteo ha cambiado ({fecha}): {e}"
       
       logging.info(error_datos)
       
       return None
 
-# Parte en la que extraemos el consumo total de españa
+# Función para la extracción del consumo total de España de energía para un día concreto
 
-def extraer_volumen_total_consumido(fecha_neta):
+def extraer_volumen_total_consumido(fecha):
 
-  url = f'https://apidatos.ree.es/es/datos/demanda/evolucion?start_date={fecha_neta}T00:00&end_date={fecha_neta}T23:59&time_trunc=day&geo_trunc=electric_system&geo_limit=peninsular&geo_ids=8741'
+  url = f'https://apidatos.ree.es/es/datos/demanda/evolucion?start_date={fecha}T00:00&end_date={fecha}T23:59&time_trunc=day&geo_trunc=electric_system&geo_limit=peninsular&geo_ids=8741'
 
   try:
 
@@ -77,7 +76,7 @@ def extraer_volumen_total_consumido(fecha_neta):
   
   except requests.exceptions.RequestException as e:
     
-    error_servidor = f"Error de red o servidor en REE ({fecha_neta}): {e}"
+    error_servidor = f"Error de red o servidor en REE ({fecha}): {e}"
         
     logging.info(error_servidor)
     
@@ -85,34 +84,85 @@ def extraer_volumen_total_consumido(fecha_neta):
 
   except (KeyError, IndexError) as e:
 
-    error_datos = f"El formato del JSON de REE ha cambiado ({fecha_neta}): {e}"
+    error_datos = f"El formato del JSON de REE ha cambiado ({fecha}): {e}"
     
     logging.info(error_datos)
     
     return None
 
+# Función para la extracción del precio de la luz para un determinado día
+
+def extraer_precio_de_la_luz(fecha):
+
+  lista_precios = []
+
+  url = f'https://apidatos.ree.es/es/datos/mercados/precios-mercados-tiempo-real?start_date={fecha}T00:00&end_date={fecha}T23:59&time_trunc=hour'
+
+  r = requests.get(url)
+
+  datos = r.json()
+
+  for element in datos['included'][0]['attributes']['values']:
+    lista_precios.append(element['value'])
+
+  media_luz = round(sum(lista_precios) / len(lista_precios), 2)
+
+  return media_luz
+
+# Función para la extracción de las festividades en españa
+
+def extraer_festivo(fecha):
+
+  anio = fecha[:4]
+
+  url = f'https://date.nager.at/api/v3/PublicHolidays/{anio}/ES'
+
+  r = requests.get(url)
+
+  datos = r.json()
+
+  for element in datos:
+    if element['date'] == fecha and element['global'] is True:
+      return 1
+
+  return 0
+
+# ---------------------
+# ---------------------
 # Ejecución del script
+# ---------------------
+# ---------------------
 
-datos_generales = {}
+if __name__ == "__main__":
 
-fecha_bruta = datetime.now() - timedelta(days=6)
-fecha_neta = fecha_bruta.strftime('%Y-%m-%d')
+  datos_generales = {}
 
-datos_generales['fecha'] = fecha_neta
+  fecha_bruta = datetime.now() - timedelta(days=6)
+  fecha_neta = fecha_bruta.strftime('%Y-%m-%d')
 
-dias_semana = ['lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado', 'domingo']
+  datos_generales['fecha'] = fecha_neta
 
-nombre_dia = dias_semana[fecha_bruta.weekday()]
+  dias_semana = ['lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado', 'domingo']
 
-datos_generales['dia'] = nombre_dia
+  nombre_dia = dias_semana[fecha_bruta.weekday()]
 
-temp_media, preci_media = extraer_clima_medio_peninsular(fecha_neta)
+  datos_generales['dia'] = nombre_dia
 
-datos_generales['temp_media'] = temp_media
-datos_generales['preci_media'] = preci_media
+  temp_media, preci_media = extraer_clima_medio_peninsular(fecha_neta)
 
-consumo = extraer_volumen_total_consumido(fecha_neta)
+  datos_generales['temp_media'] = temp_media
+  datos_generales['preci_media'] = preci_media
 
-datos_generales['consumo'] = consumo
+  consumo = extraer_volumen_total_consumido(fecha_neta)
 
-print(datos_generales)
+  datos_generales['consumo'] = consumo
+
+  precio_luz = extraer_precio_de_la_luz(fecha_neta)
+
+  datos_generales['precio_medio_luz'] = precio_luz
+
+  es_festivo = extraer_festivo(fecha_neta)
+
+  datos_generales['es_festivo'] = es_festivo
+  
+  print(datos_generales)
