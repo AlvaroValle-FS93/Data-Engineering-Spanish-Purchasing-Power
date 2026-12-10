@@ -486,3 +486,9 @@
 2026-12-10 09:56:17,710 - INFO - Extracción de datos terminada con éxito, consumo para el día 2026-12-04: 735658.2
 2026-12-10 09:56:17,711 - INFO - Añadiendo el consumo al diccionario de datos {'fecha': '2026-12-04', 'dia': 'viernes', 'temp_media': 12.0, 'preci_media': 0.0}
 2026-12-10 09:56:17,712 - INFO - Adición del consumo eléctrico a los datos generales realizada con éxito: {'fecha': '2026-12-04', 'dia': 'viernes', 'temp_media': 12.0, 'preci_media': 0.0, 'consumo': 735658.2}
+2026-12-10 14:00:22,746 - INFO - Tabla 'energia_diaria' verificada o creada con éxito.
+2026-12-10 14:00:22,769 - INFO - Datos del 2026-12-04 guardados en PostgreSQL con éxito.
+2026-12-10 14:16:47,762 - INFO - Tabla 'energia_diaria' verificada o creada con éxito.
+2026-12-10 14:16:47,784 - INFO - Datos del 2026-12-04 guardados en PostgreSQL con éxito.
+2026-12-10 14:17:23,299 - INFO - Tabla 'energia_diaria' verificada o creada con éxito.
+2026-12-10 14:17:23,328 - INFO - Datos del 2026-12-04 guardados en PostgreSQL con éxito.

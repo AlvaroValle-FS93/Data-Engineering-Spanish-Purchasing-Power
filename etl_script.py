@@ -4,6 +4,7 @@ import urllib3
 from datetime import datetime, timedelta
 import json
 import logging
+from db import crear_tabla, guardar_en_postgres
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
@@ -166,3 +167,7 @@ if __name__ == "__main__":
   datos_generales['es_festivo'] = es_festivo
   
   print(datos_generales)
+
+  crear_tabla()
+
+  guardar_en_postgres(datos_generales)

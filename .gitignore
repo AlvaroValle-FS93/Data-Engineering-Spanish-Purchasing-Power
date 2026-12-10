@@ -1,0 +1,21 @@
+# 1. Credenciales y contraseñas privadas (NUNCA subir)
+.env
+.env.*
+
+# 2. Entornos virtuales de Python
+venv/
+.venv/
+env/
+
+# 3. Archivos de logs y datos locales temporales
+*.log
+*.csv
+
+# 4. Caché interna de Python
+__pycache__/
+*.py[cod]
+
+# 5. Archivos ocultos del sistema operativo y editores (Mac / VS Code)
+.DS_Store
+.vscode/
+.idea/
