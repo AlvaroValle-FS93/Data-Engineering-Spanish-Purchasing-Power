@@ -28,7 +28,7 @@ datos_generales = {}
 
 logging.info('Calculando la fecha...')
 
-fecha_bruta = datetime.now() - timedelta(days=5)
+fecha_bruta = datetime.now() - timedelta(days=6)
 fecha_neta = fecha_bruta.strftime('%Y-%m-%d')
 
 logging.info(f'Fecha calculada {fecha_neta}')
@@ -56,6 +56,38 @@ logging.info(f'Añadiendo el día al diccionario de datos: {datos_generales}')
 datos_generales['dia'] = nombre_dia
 
 logging.info(f'Adición del día realizada con éxito en el diccionario de datos {datos_generales}')
+
+# Parte en la que extraemos la temperatura y precipitaciones medias en 5 puntos de españa
+
+def extraer_clima_medio_peninsular(fecha_neta):
+
+  url = f'https://api.open-meteo.com/v1/forecast?latitude=40.4168,41.3851,37.3891,39.4699,43.3623&longitude=-3.7038,2.1734,-5.9845,-0.3763,-8.4115&start_date={fecha_neta}&end_date={fecha_neta}&daily=temperature_2m_mean,precipitation_sum&timezone=Europe/Madrid'
+
+  logging.info(f'Extrayendo datos de la API del clima para el día {fecha_neta}')
+
+  r_sucio = requests.get(url)
+  r = r_sucio.json()
+
+  lista_temp = []
+  lista_preci = []
+
+  for item in r:
+    lista_temp.append(item['daily']['temperature_2m_mean'][0])
+    lista_preci.append(item['daily']['precipitation_sum'][0])
+
+  media_temp = sum(lista_temp) / len(lista_temp)
+  media_preci = sum(lista_preci) / len(lista_preci)
+
+  return media_temp, media_preci
+
+# Añadimos la temperatura y precipitaciones medias al diccionario de datos general
+
+temp_media, preci_media = extraer_clima_medio_peninsular(fecha_neta)
+
+datos_generales['temp_media'] = temp_media
+datos_generales['preci_media'] = preci_media
+
+# Parte en la que extraemos el consumo total de españa
 
 def extraer_volumen_total_consumido(fecha_neta):
 
@@ -88,8 +120,6 @@ def extraer_volumen_total_consumido(fecha_neta):
   except (KeyError, IndexError) as e:
 
     error_datos = f"El formato del JSON de REE ha cambiado ({fecha_neta}): {e}"
-
-    print(error_datos)
     
     logging.info(error_datos)
     
@@ -105,4 +135,4 @@ datos_generales['consumo'] = consumo
 
 logging.info(f'Adición del consumo eléctrico a los datos generales realizada con éxito: {datos_generales}')
 
-
+print(datos_generales)
