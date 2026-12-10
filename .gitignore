@@ -19,3 +19,6 @@ __pycache__/
 .DS_Store
 .vscode/
 .idea/
+
+# 6. Demás Archivos
+etl_energia.log
