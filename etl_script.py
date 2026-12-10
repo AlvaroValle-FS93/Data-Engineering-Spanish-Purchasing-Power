@@ -89,7 +89,7 @@ def extraer_volumen_total_consumido(fecha):
         
     logging.info(error_servidor)
     
-    return None
+    return None, None
 
   except (KeyError, IndexError) as e:
 
@@ -97,7 +97,7 @@ def extraer_volumen_total_consumido(fecha):
     
     logging.info(error_datos)
     
-    return None
+    return None, None
 
 # Función para la extracción del precio de la luz para un determinado día
 
