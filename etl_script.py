@@ -53,7 +53,7 @@ def extraer_clima_medio_peninsular(fecha):
           
       logging.info(error_servidor)
       
-      return None
+      return None, None
 
   except (KeyError, IndexError) as e:
   
@@ -61,7 +61,7 @@ def extraer_clima_medio_peninsular(fecha):
       
       logging.info(error_datos)
       
-      return None
+      return None, None
 
 # Función para la extracción del consumo total de España de energía para un día concreto
 
@@ -89,7 +89,7 @@ def extraer_volumen_total_consumido(fecha):
         
     logging.info(error_servidor)
     
-    return None, None
+    return None
 
   except (KeyError, IndexError) as e:
 
@@ -97,7 +97,7 @@ def extraer_volumen_total_consumido(fecha):
     
     logging.info(error_datos)
     
-    return None, None
+    return None
 
 # Función para la extracción del precio de la luz para un determinado día
 
