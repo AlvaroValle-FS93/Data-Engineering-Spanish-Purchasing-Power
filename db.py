@@ -3,10 +3,10 @@ import logging
 import psycopg2
 from dotenv import load_dotenv
 
-# Carga las variables del archivo .env
 load_dotenv()
 
-URLS_BD = [url for url in [os.getenv("DB_URL_LOCAL"), os.getenv("DB_URL_SUPABASE")] if url]
+# Recoge cualquier URL configurada (en local o en GitHub Actions)
+URLS_BD = [url for url in [os.getenv("DB_URL"), os.getenv("DB_URL_LOCAL"), os.getenv("DB_URL_SUPABASE")] if url]
 
 def crear_tabla():
     query = """
@@ -20,7 +20,6 @@ def crear_tabla():
             es_festivo INTEGER NOT NULL
         );
     """
-
     for url in URLS_BD:
         try:
             with psycopg2.connect(url) as conn:
@@ -46,10 +45,11 @@ def guardar_en_postgres(datos_generales):
             precio_medio_luz = EXCLUDED.precio_medio_luz,
             es_festivo = EXCLUDED.es_festivo;
     """
-    try:
-        with psycopg2.connect(DB_URL) as conn:
-            with conn.cursor() as cur:
-                cur.execute(query, datos_generales)
-        logging.info(f"Datos del {datos_generales['fecha']} guardados en PostgreSQL con éxito.")
-    except Exception as e:
-        logging.error(f"Error al guardar en PostgreSQL: {e}")
+    for url in URLS_BD:
+        try:
+            with psycopg2.connect(url) as conn:
+                with conn.cursor() as cur:
+                    cur.execute(query, datos_generales)
+            logging.info(f"Datos del {datos_generales['fecha']} guardados en PostgreSQL con éxito.")
+        except Exception as e:
+            logging.error(f"Error al guardar en PostgreSQL: {e}")
