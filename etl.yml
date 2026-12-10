@@ -1,0 +1,28 @@
+name: Run ETL Pipeline
+
+on:
+  schedule:
+    - cron: '0 8 * * *' # Se ejecuta todos los días a las 8:00 UTC
+  workflow_dispatch: # Permite lanzarlo manualmente con un clic desde la web de GitHub
+
+jobs:
+  run-etl:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+
+      - name: Run ETL script
+        env:
+          DB_URL: ${{ secrets.DB_URL }}
+        run: |
+          python etl_script.py
