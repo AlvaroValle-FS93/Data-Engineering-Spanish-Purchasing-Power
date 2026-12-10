@@ -457,3 +457,32 @@
 2026-12-10 09:47:34,824 - INFO - Extracción de datos terminada con éxito, consumo para el día 2026-12-04: 735658.2
 2026-12-10 09:47:34,825 - INFO - Añadiendo el consumo al diccionario de datos {'fecha': '2026-12-04', 'dia': 'viernes', 'temp_media': 12.0, 'preci_media': 0.0}
 2026-12-10 09:47:34,825 - INFO - Adición del consumo eléctrico a los datos generales realizada con éxito: {'fecha': '2026-12-04', 'dia': 'viernes', 'temp_media': 12.0, 'preci_media': 0.0, 'consumo': 735658.2}
+2026-12-10 09:51:12,128 - INFO - Creación del archivo de logs terminada con éxito
+2026-12-10 09:51:12,128 - INFO - Calculando la fecha...
+2026-12-10 09:51:12,128 - INFO - Fecha calculada 2026-12-04
+2026-12-10 09:51:12,128 - INFO - Añadiendo la fecha neta al diccionario de datos: {}
+2026-12-10 09:51:12,128 - INFO - Adición de la fecha 2026-12-04 al diccionario de datos {'fecha': '2026-12-04'}
+2026-12-10 09:51:12,128 - INFO - Calculando el día a partir de la fecha...
+2026-12-10 09:51:12,128 - INFO - Día calculado a partir de la fecha: viernes
+2026-12-10 09:51:12,128 - INFO - Añadiendo el día al diccionario de datos: {'fecha': '2026-12-04'}
+2026-12-10 09:51:12,128 - INFO - Adición del día realizada con éxito en el diccionario de datos {'fecha': '2026-12-04', 'dia': 'viernes'}
+2026-12-10 09:51:12,128 - INFO - Extrayendo datos de la API del clima para el día 2026-12-04
+2026-12-10 09:51:12,495 - INFO - Extrayendo datos de la API de la red eléctrica para el día 2026-12-04
+2026-12-10 09:51:13,072 - INFO - Extracción de datos terminada con éxito, consumo para el día 2026-12-04: 735658.2
+2026-12-10 09:51:13,074 - INFO - Añadiendo el consumo al diccionario de datos {'fecha': '2026-12-04', 'dia': 'viernes', 'temp_media': 12.0, 'preci_media': 0.0}
+2026-12-10 09:51:13,074 - INFO - Adición del consumo eléctrico a los datos generales realizada con éxito: {'fecha': '2026-12-04', 'dia': 'viernes', 'temp_media': 12.0, 'preci_media': 0.0, 'consumo': 735658.2}
+2026-12-10 09:56:16,682 - INFO - Creación del archivo de logs terminada con éxito
+2026-12-10 09:56:16,682 - INFO - Calculando la fecha...
+2026-12-10 09:56:16,682 - INFO - Fecha calculada 2026-12-04
+2026-12-10 09:56:16,682 - INFO - Añadiendo la fecha neta al diccionario de datos: {}
+2026-12-10 09:56:16,682 - INFO - Adición de la fecha 2026-12-04 al diccionario de datos {'fecha': '2026-12-04'}
+2026-12-10 09:56:16,682 - INFO - Calculando el día a partir de la fecha...
+2026-12-10 09:56:16,682 - INFO - Día calculado a partir de la fecha: viernes
+2026-12-10 09:56:16,682 - INFO - Añadiendo el día al diccionario de datos: {'fecha': '2026-12-04'}
+2026-12-10 09:56:16,682 - INFO - Adición del día realizada con éxito en el diccionario de datos {'fecha': '2026-12-04', 'dia': 'viernes'}
+2026-12-10 09:56:16,682 - INFO - Extrayendo datos de la API del clima para el día 2026-12-04
+2026-12-10 09:56:16,992 - INFO - Datos extraídos de la API de open weather con éxito para 2026-12-04
+2026-12-10 09:56:16,993 - INFO - Extrayendo datos de la API de la red eléctrica para el día 2026-12-04
+2026-12-10 09:56:17,710 - INFO - Extracción de datos terminada con éxito, consumo para el día 2026-12-04: 735658.2
+2026-12-10 09:56:17,711 - INFO - Añadiendo el consumo al diccionario de datos {'fecha': '2026-12-04', 'dia': 'viernes', 'temp_media': 12.0, 'preci_media': 0.0}
+2026-12-10 09:56:17,712 - INFO - Adición del consumo eléctrico a los datos generales realizada con éxito: {'fecha': '2026-12-04', 'dia': 'viernes', 'temp_media': 12.0, 'preci_media': 0.0, 'consumo': 735658.2}
