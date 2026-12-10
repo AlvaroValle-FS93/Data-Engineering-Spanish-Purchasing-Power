@@ -29,7 +29,7 @@ def extraer_clima_medio_peninsular(fecha):
 
   try:
   
-    r_sucio = requests.get(url)
+    r_sucio = requests.get(url, timeout=15)
 
     r = r_sucio.json()
 
@@ -73,7 +73,7 @@ def extraer_volumen_total_consumido(fecha):
 
   try:
 
-    r = requests.get(url)
+    r = requests.get(url, timeout=15)
     datos = r.json()
     # print(json.dumps(datos, indent=4, ensure_ascii=False))
 
@@ -111,7 +111,7 @@ def extraer_precio_de_la_luz(fecha):
 
   try:
 
-    r = requests.get(url)
+    r = requests.get(url, timeout=15)
 
     datos = r.json()
 
@@ -151,7 +151,7 @@ def extraer_festivo(fecha):
   logging.info(f'Incio de extracción de datos de festividades para el día {fecha} ...')
 
   try: 
-    r = requests.get(url)
+    r = requests.get(url, timeout=15)
 
     datos = r.json()
 

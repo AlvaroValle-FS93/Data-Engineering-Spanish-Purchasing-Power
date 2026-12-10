@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 # Carga las variables del archivo .env
 load_dotenv()
 
-DB_URL = os.getenv("DB_URL")
+URLS_BD = [url for url in [os.getenv("DB_URL_LOCAL"), os.getenv("DB_URL_SUPABASE")] if url]
 
 def crear_tabla():
     query = """
@@ -20,13 +20,15 @@ def crear_tabla():
             es_festivo INTEGER NOT NULL
         );
     """
-    try:
-        with psycopg2.connect(DB_URL) as conn:
-            with conn.cursor() as cur:
-                cur.execute(query)
-        logging.info("Tabla 'energia_diaria' verificada o creada con éxito.")
-    except Exception as e:
-        logging.error(f"Error al crear la tabla en PostgreSQL: {e}")
+
+    for url in URLS_BD:
+        try:
+            with psycopg2.connect(url) as conn:
+                with conn.cursor() as cur:
+                    cur.execute(query)
+            logging.info("Tabla 'energia_diaria' verificada o creada con éxito.")
+        except Exception as e:
+            logging.error(f"Error al crear la tabla en PostgreSQL: {e}")
 
 def guardar_en_postgres(datos_generales):
     query = """
