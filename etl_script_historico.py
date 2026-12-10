@@ -42,6 +42,6 @@ if __name__ == "__main__":
             logging.error(f"Error procesando el día histórico {fecha_neta}: {e}")
 
         # Pausa obligatoria para no saturar las APIs
-        time.sleep(5)
+        time.sleep(10)
 
     logging.info(f"Carga histórica finalizada. Total de días guardados: {len(datos_historicos)}")
