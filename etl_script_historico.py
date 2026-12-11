@@ -28,25 +28,20 @@ def extraer_datos_meteorologicos_historicos(fecha_i, fecha_f):
         if isinstance(data, dict):
             data = [data]
 
-        # Estructura para agrupar los valores de las 5 ciudades por fecha
-        # {'2025-12-08': {'temps': [...], 'precis': [...]}, ...}
         datos_por_fecha = defaultdict(lambda: {'temps': [], 'precis': []})
 
-        # Recorremos cada ciudad de la respuesta
         for bloque_ciudad in data:
             daily_data = bloque_ciudad.get('daily', {})
             fechas = daily_data.get('time', [])
             temperaturas = daily_data.get('temperature_2m_mean', [])
             precipitaciones = daily_data.get('precipitation_sum', [])
 
-            # Agrupamos los datos diarios de esta ciudad en su fecha correspondiente
             for fecha, temp, preci in zip(fechas, temperaturas, precipitaciones):
                 if temp is not None:
                     datos_por_fecha[fecha]['temps'].append(temp)
                 if preci is not None:
                     datos_por_fecha[fecha]['precis'].append(preci)
 
-        # Calculamos la media peninsular final para cada fecha
         medias_peninsulares = {}
         for fecha, valores in datos_por_fecha.items():
             if valores['temps'] and valores['precis']:
@@ -77,18 +72,15 @@ if __name__ == "__main__":
     datos_historicos = []
     dias_semana = ['lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado', 'domingo']
 
-    # 1. Definimos el rango histórico completo
     fecha_fin = (datetime.now() - timedelta(days=7)).strftime('%Y-%m-%d')
     fecha_inicio = (datetime.now() - timedelta(days=365)).strftime('%Y-%m-%d')
 
     logging.info(f"Iniciando descarga masiva de clima desde {fecha_inicio} hasta {fecha_fin}...")
 
-    # 2. Descargamos todo el diccionario peninsular de golpe (1 sola llamada a la API)
     clima_historico = extraer_datos_meteorologicos_historicos(fecha_inicio, fecha_fin)
 
     logging.info(f"Clima histórico descargado. Cruzando con luz, consumo y festivos...")
 
-    # 3. Bucle diario para cruzar los datos en memoria y guardarlos en Supabase
     for i in range(7, 366):
         fecha_bruta = datetime.now() - timedelta(days=i)
         fecha_neta = fecha_bruta.strftime('%Y-%m-%d')
@@ -98,17 +90,14 @@ if __name__ == "__main__":
             datos_generales['fecha'] = fecha_neta
             datos_generales['dia'] = dias_semana[fecha_bruta.weekday()]
 
-            # 4. Recuperamos la media peninsular de esa fecha exacta desde la memoria
             clima_dia = clima_historico.get(fecha_neta, {})
             datos_generales['temp_media'] = clima_dia.get('temp_media')
             datos_generales['preci_media'] = clima_dia.get('preci_media')
 
-            # Extraemos el resto de fuentes
             datos_generales['consumo'] = extraer_volumen_total_consumido(fecha_neta)
             datos_generales['precio_medio_luz'] = extraer_precio_de_la_luz(fecha_neta)
             datos_generales['es_festivo'] = extraer_festivo(fecha_neta)
 
-            # Solo guarda si ninguna fuente devolvió None ese día
             if all(v is not None for v in datos_generales.values()):
                 guardar_en_postgres(datos_generales)
                 datos_historicos.append(datos_generales)
@@ -118,7 +107,6 @@ if __name__ == "__main__":
         except Exception as e:
             logging.error(f"Error procesando el día histórico {fecha_neta}: {e}")
 
-        # Pausa para las APIs restantes
         time.sleep(5)
 
     logging.info(f"Carga histórica finalizada. Total de días guardados: {len(datos_historicos)}")
