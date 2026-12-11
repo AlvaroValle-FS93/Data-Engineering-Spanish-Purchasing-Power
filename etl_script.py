@@ -189,7 +189,7 @@ if __name__ == "__main__":
 
   datos_generales = {}
 
-  fecha_bruta = datetime.now() - timedelta(days=7)
+  fecha_bruta = datetime.now() - timedelta(days=6)
   fecha_neta = fecha_bruta.strftime('%Y-%m-%d')
 
   datos_generales['fecha'] = fecha_neta
